@@ -23,7 +23,7 @@ use OpenApi\Attributes as OA;
  */
 #[OA\Info(
     version: '1.0.0',
-    description: 'Reads the current temperature and relative humidity from the SmartThings devices in a fixed location and returns them as a single JSON envelope.',
+    description: 'Returns the latest temperature and relative humidity each SmartThings sensor has reported, as stored in the database, in a single JSON envelope.',
     title: 'SmartThings Climate Cloud Run function',
 )]
 #[OA\Server(url: '/')]
@@ -31,11 +31,11 @@ use OpenApi\Attributes as OA;
     path: '/',
     operationId: 'getClimate',
     summary: 'Get the current climate readings for the configured location.',
-    description: 'Returns the current temperature and relative humidity readings for the SmartThings devices in the function\'s configured location.',
+    description: 'Returns the latest temperature and relative humidity reading of each SmartThings sensor.',
     responses: [
         new OA\Response(
             response: ResponseInterface::STATUS_OK,
-            description: 'The current climate readings for the configured location.',
+            description: 'The latest climate readings.',
             headers: [
                 new OA\Header(header: ResponseInterface::HEADER_KEY_ALLOW_METHODS, description: 'Allowed CORS methods.', schema: new OA\Schema(type: 'string')),
                 new OA\Header(header: ResponseInterface::HEADER_KEY_ALLOW_ORIGIN, description: 'Configured allowed origin (present when a required origin is configured).', schema: new OA\Schema(type: 'string')),
@@ -123,7 +123,7 @@ use OpenApi\Attributes as OA;
         ),
         new OA\Response(
             response: ResponseInterface::STATUS_INTERNAL_SERVER_ERROR,
-            description: 'An unhandled error occurred: the OAuth refresh-token flow failed (e.g. a revoked refresh token returning invalid_grant), the token store could not be reached, the upstream SmartThings API failed, or the response could not be encoded.',
+            description: 'An unhandled error occurred: the database could not be reached or queried, or the response could not be encoded.',
             content: new OA\JsonContent(ref: '#/components/schemas/ErrorEnvelope'),
         ),
     ],

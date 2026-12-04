@@ -40,10 +40,6 @@ final class EntryPointTest extends TestCase
     {
         // Port 1 on loopback refuses at once, so the test never waits on a network timeout.
         putenv('SMARTTHINGS_DATABASE_DSN=mysql://user:password@127.0.0.1:1/schema?driver=pdo_mysql');
-        putenv('SMARTTHINGS_OAUTH_CLIENT_ID=entry-point-test-client');
-        putenv('SMARTTHINGS_OAUTH_CLIENT_SECRET=entry-point-test-secret');
-        putenv('SMARTTHINGS_OAUTH_TOKEN_URL=http://127.0.0.1:1/token');
-        putenv('SMARTTHINGS_LOCATION_ID=entry-point-test-location');
         putenv('K_REVISION=entry-point-test');
         putenv('REQUIRED_HEADER_KEY='.self::AUTH_HEADER);
         putenv('REQUIRED_HEADER_VALUE='.self::AUTH_VALUE);
