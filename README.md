@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/christianjbrown/cloud-run-function-smartthings-climate-php/actions/workflows/ci.yml/badge.svg)](https://github.com/christianjbrown/cloud-run-function-smartthings-climate-php/actions/workflows/ci.yml) [![License](https://img.shields.io/github/license/christianjbrown/cloud-run-function-smartthings-climate-php)](https://github.com/christianjbrown/cloud-run-function-smartthings-climate-php/blob/main/LICENSE) [![PHP](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchristianjbrown%2Fcloud-run-function-smartthings-climate-php%2Fmain%2Fcomposer.json&query=%24.require.php&label=php&color=777BB4)](https://github.com/christianjbrown/cloud-run-function-smartthings-climate-php/blob/main/composer.json)
 
-A small [Google Cloud Run function](https://cloud.google.com/run) (PHP) that reads the current temperature and relative humidity from your [SmartThings](https://www.smartthings.com/) devices and returns them as a single JSON payload.
+A small [Google Cloud Run function](https://cloud.google.com/run) (PHP) that returns the latest temperature and relative humidity from your [SmartThings](https://www.smartthings.com/) sensors as a single JSON payload. 🌡️
 
-It walks every device in your SmartThings account, keeps the ones that expose a `temperatureMeasurement` or `relativeHumidityMeasurement` capability, reads each one's latest temperature and/or humidity, resolves the room each device belongs to, flags readings older than 24 hours as stale, and returns the lot sorted by device name.
+It never calls SmartThings itself. Drivers on the hub push every reading to a relay on your network, a companion function stores each sensor's latest value in MySQL, and this one just reads that table back, flags anything older than 24 hours as stale, and returns the lot sorted by name.
 
 
 
@@ -13,8 +13,7 @@ It walks every device in your SmartThings account, keeps the ones that expose a 
 - [Git](https://git-scm.com/)
 - [PHP](https://www.php.net/) 8.5 or higher (8.x)
 - [Composer](https://getcomposer.org/)
-- A SmartThings [OAuth client](https://developer.smartthings.com/) (client id + secret) with the `r:devices:*` and `r:locations:*` scopes, plus a valid refresh token seeded into the token store
-- A MySQL database reachable by the function, holding a key-value table for the rotating OAuth tokens (see [Authentication](#lock-authentication))
+- A MySQL database reachable by the function, holding the `smartthings_sensors` table that the readings function fills (see [Where the readings come from](#satellite-where-the-readings-come-from))
 - Read access to the private `christianjbrown/*` package repositories this function depends on (Composer needs a GitHub token — see [CI & deployment](#rocket-ci--deployment))
 
 :bulb: If you're on macOS and have [Homebrew](https://brew.sh/), PHP and Composer will install with `brew install composer`.
@@ -37,11 +36,7 @@ Configuration is read entirely from environment variables.
 
 | Variable | Required | Description |
 | --- | --- | --- |
-| `SMARTTHINGS_OAUTH_CLIENT_ID` | ✅ | Your SmartThings OAuth client id. |
-| `SMARTTHINGS_OAUTH_CLIENT_SECRET` | ✅ | Your SmartThings OAuth client secret; sent as HTTP Basic auth on the token-refresh request. |
-| `SMARTTHINGS_OAUTH_TOKEN_URL` | ✅ | The SmartThings OAuth token endpoint (`https://api.smartthings.com/oauth/token`). |
-| `SMARTTHINGS_DATABASE_DSN` | ✅ | Doctrine DSN for the MySQL database holding the OAuth token store (see [Authentication](#lock-authentication)). |
-| `SMARTTHINGS_LOCATION_ID` | ✅ | The SmartThings location whose devices are read; readings are scoped to this location. |
+| `SMARTTHINGS_DATABASE_DSN` | ✅ | Doctrine DSN for the MySQL database holding the `smartthings_sensors` table. |
 | `K_REVISION` | ✅ | Set automatically by the Cloud Run runtime; only needs setting yourself when running locally. |
 | `REQUIRED_HEADER_KEY` | — | If set (with `REQUIRED_HEADER_VALUE`), requests must send this header to be served. |
 | `REQUIRED_HEADER_VALUE` | — | Expected value for `REQUIRED_HEADER_KEY`. |
@@ -54,11 +49,7 @@ Configuration is read entirely from environment variables.
 For local development, put these in a `.local.env` file in the project root (git-ignored). `composer start` exports it automatically:
 
 ```env
-SMARTTHINGS_OAUTH_CLIENT_ID=your-oauth-client-id
-SMARTTHINGS_OAUTH_CLIENT_SECRET=your-oauth-client-secret
-SMARTTHINGS_OAUTH_TOKEN_URL=https://api.smartthings.com/oauth/token
 SMARTTHINGS_DATABASE_DSN=mysql://user:password@localhost/schema?unix_socket=/tmp/cloudsql/project:region:instance&driver=pdo_mysql
-SMARTTHINGS_LOCATION_ID=your-smartthings-location-id
 K_REVISION=local
 ```
 
@@ -115,23 +106,17 @@ Averages (overall and per-room) are left to the consumer — this function just 
 
 
 
-## :lock: Authentication
+## :satellite: Where the readings come from
 
-The function authenticates to SmartThings with an **OAuth access token obtained via the refresh-token
-grant**, not a long-lived personal access token. On each request it:
+SmartThings' cloud API went paid, so the readings now come from the house itself:
 
-1. Reads the current access token from a key-value row in the MySQL database (`SMARTTHINGS_DATABASE_DSN`).
-2. If that token is missing or expired, POSTs the stored **refresh token** to the SmartThings token
-   endpoint, authenticating the request with the client id/secret as HTTP Basic auth.
-3. Persists the freshly issued access token **and the rotated refresh token** back to the database, so
-   the next invocation (on any instance) picks up where this one left off.
+1. Edge drivers on the SmartThings hub forward every temperature and humidity reading over the LAN.
+2. A small relay on the network collects them and, at most every few minutes, posts whatever changed to the `post-smartthings-readings` function.
+3. That function writes each sensor's latest value (and its time) to `smartthings_sensors`, plus a house-average history row.
 
-The token store is two rows in a shared key-value table (`smartthings_access_token` and
-`smartthings_refresh_token`). A valid refresh token must be **seeded once** into
-`smartthings_refresh_token` before the first run; SmartThings rotates it on every use thereafter. The
-minimal Doctrine ORM plumbing for this (an `EntityManagerFactory` and a `RefreshToken` key-value
-entity) lives in [`src/Database/`](src/Database) — the function owns it directly and shares only the
-database, not any code, with other services.
+This function only reads `smartthings_sensors`, through the shared
+[`christianbrown-database-orm`](https://github.com/christianjbrown/christianbrown-database-orm-php)
+package. No SmartThings credentials anywhere. 🎉
 
 
 
@@ -164,7 +149,7 @@ npm run docs:lint      # lint openapi.yaml
 ## :rocket: CI & deployment
 
 - **`.github/workflows/ci.yml`** runs on pushes and pull requests to `main`: `composer install`, PHPCS, PHPStan, PHPUnit with a 100% coverage floor on every metric, and an OpenAPI spec-drift check.
-- **`.github/workflows/deploy.yml`** runs after CI passes on `main` (and not for commits that only change docs): deploys the Cloud Run function (`php85` runtime, `europe-west2`) via Workload Identity Federation, grants public (`allUsers`) invoker access on the underlying Cloud Run service, attaches the shared Cloud SQL instance (`--set-cloudsql-instances`) so the OAuth token store is reachable, then smoke-tests the deployed URL.
+- **`.github/workflows/deploy.yml`** runs after CI passes on `main` (and not for commits that only change docs): deploys the Cloud Run function (`php85` runtime, `europe-west2`) via Workload Identity Federation, grants public (`allUsers`) invoker access on the underlying Cloud Run service, attaches the shared Cloud SQL instance (`--set-cloudsql-instances`) so the sensors table is reachable, then smoke-tests the deployed URL.
 
 Both workflows install the private `christianjbrown/*` dependencies using a `COMPOSER_AUTH` repository secret — a Composer auth JSON containing a GitHub token with read access to those repos:
 
@@ -172,7 +157,7 @@ Both workflows install the private `christianjbrown/*` dependencies using a `COM
 {"github-oauth":{"github.com":"your-github-token"}}
 ```
 
-The OAuth client id/secret, database DSN, and request-gating values are supplied at deploy time from Google Secret Manager (see `deploy.yml`). The runtime service account needs `roles/cloudsql.client` on the project that owns the shared database.
+The database DSN and request-gating values are supplied at deploy time from Google Secret Manager (see `deploy.yml`). The runtime service account needs `roles/cloudsql.client` on the project that owns the shared database.
 
 
 
@@ -180,11 +165,9 @@ The OAuth client id/secret, database DSN, and request-gating values are supplied
 
 The entry point is `run()` in [`index.php`](index.php), which wires the pieces together:
 
-- **`ConfigTransformer`** reads the environment into a `Config` (OAuth client credentials + token URL + database DSN + location + request/caching config).
-- **`EntityManagerFactory`** / **`RefreshToken`** (in `src/Database/`) build a Doctrine entity manager over the DSN and map the shared key-value token table; two `DatabaseKeyValueStore`s (from [`christianjbrown/key-value-store`](https://github.com/christianjbrown/key-value-store-php)) back the access and refresh tokens.
-- **`RefreshTokenManager`**, built by `RefreshTokenManagerFactory` with a `NativeClock`, a `ClientSecretBasicAuthentication` and the advisory lock (from [`christianjbrown/oauth2-client`](https://github.com/christianjbrown/oauth2-client-php)) returns a valid access token, refreshing (with client-secret Basic auth) and persisting the rotated token when needed.
-- **`SmartThings`** (from [`christianjbrown/smartthings-api-sdk`](https://github.com/christianjbrown/smartthings-api-sdk-php)), constructed with that access token, provides the device and device-status API clients.
-- **`DataProvider`** orchestrates the collaborators: `DeviceFetcher` lists devices, `MeasurementCapabilityDetector` filters to those with a temperature and/or humidity capability, `DeviceReadingBuilder` reads each status, names the room for devices assigned to one (via `RoomNameResolver`, which lists the location's rooms once per request) and builds `DeviceReading` value objects, and `ClimateRecorder` records the average climate.
+- **`ConfigTransformer`** reads the environment into a `Config` (database DSN + request/caching config).
+- **`EntityManagerFactory`** and **`SmartThingsSensorReader`** (from the shared ORM package) open the database and list every stored sensor.
+- **`DataProvider`** turns each sensor into a `DeviceReading` with `SensorReadingBuilder`, which flags anything older than 24 hours as stale, and skips sensors with nothing to report. **`ErrorLoggingDataProvider`** logs anything that goes wrong in there.
 - **`OutputTransformer`** sorts them and shapes the JSON response.
 - **`CloudRunFunction`**, built by the library's `CloudRunFunctionFactory` (from [`christianjbrown/cloud-run-function-lib`](https://github.com/christianjbrown/cloud-run-function-lib-php)) handles the HTTP request/response, header/origin gating, and caching headers.
 

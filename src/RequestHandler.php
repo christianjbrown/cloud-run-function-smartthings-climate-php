@@ -35,11 +35,10 @@ final class RequestHandler implements RequestHandlerInterface
 
             return $cloudFunction->run($request);
         } catch (Throwable $exception) {
-            // Acquiring the OAuth token or building the SmartThings client happens in
-            // the factory, outside CloudRunFunction::run(), so a failure there (e.g. a
-            // revoked refresh token returning invalid_grant) would otherwise escape as
-            // a bare 500. Log the cause for Cloud Logging and return the framework's
-            // JSON error envelope instead, keeping the response contract consistent —
+            // Building the object graph (the database connection among it) happens
+            // in the factory, outside CloudRunFunction::run(), so a failure there
+            // would otherwise escape as a bare 500. Log the cause for Cloud Logging and return the framework's
+            // JSON error envelope instead, keeping the response contract consistent:
             // the CDN's stale-if-error still shields visitors with the last good copy.
             error_log((string) $exception);
             $requestOrigin = $request->getHeaderLine(FunctionResponseInterface::HEADER_KEY_ORIGIN);

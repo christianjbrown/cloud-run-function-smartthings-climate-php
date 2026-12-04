@@ -69,11 +69,11 @@ final class ContractTest extends TestCase
      */
     public function testDataProviderFailureErrorResponseMatchesContract(): void
     {
-        // An upstream failure inside CloudRunFunction::run() (e.g. the SmartThings API
+        // A failure inside CloudRunFunction::run() (e.g. the database query
         // erroring) surfaces from getData() and is caught as an unhandled 500.
         $dataProvider = self::createStub(BaseDataProviderInterface::class);
         $dataProvider->method('getData')
-            ->willThrowException(new RuntimeException('SmartThings API failure'));
+            ->willThrowException(new RuntimeException('Database failure'));
 
         $response = $this->buildResponse($this->allowedConfig(), $dataProvider, new ServerRequest('GET', '/'));
 
@@ -86,12 +86,12 @@ final class ContractTest extends TestCase
      */
     public function testFactoryFailureErrorResponseMatchesContract(): void
     {
-        // A revoked refresh token (invalid_grant) surfaces from the factory's token
-        // acquisition, before the CloudRunFunction exists — the handler converts it into
-        // the framework's JSON error envelope, not a bare 500.
+        // A failure while the factory builds the object graph happens before the
+        // CloudRunFunction exists; the handler converts it into the framework's JSON
+        // error envelope, not a bare 500.
         $cloudFunctionFactory = self::createStub(CloudRunFunctionFactoryInterface::class);
         $cloudFunctionFactory->method('create')
-            ->willThrowException(new RuntimeException('invalid_grant'));
+            ->willThrowException(new RuntimeException('Factory failure'));
 
         $requestHandler = new RequestHandler($cloudFunctionFactory, $this->allowedConfig(), $this->createResponseFactory());
 

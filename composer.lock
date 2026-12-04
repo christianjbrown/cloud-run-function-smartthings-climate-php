@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ce077e6724b0c05fc4aa9b05346b7d53",
+    "content-hash": "fc014f447c9c4bfc258f39f772a27736",
     "packages": [
         {
             "name": "brick/math",
@@ -68,77 +68,17 @@
             "published-time": "2026-09-12T12:23:30+00:00"
         },
         {
-            "name": "christianjbrown/api-client",
-            "version": "v3.0.1",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/christianjbrown/api-client-php.git",
-                "reference": "f15f1a9d73a5708af37d4620856a50db9dd197b0"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/christianjbrown/api-client-php/zipball/f15f1a9d73a5708af37d4620856a50db9dd197b0",
-                "reference": "f15f1a9d73a5708af37d4620856a50db9dd197b0",
-                "shasum": ""
-            },
-            "require": {
-                "ext-dom": "*",
-                "ext-libxml": "*",
-                "ext-simplexml": "*",
-                "guzzlehttp/guzzle": "^7.15",
-                "php": "^8.5",
-                "psr/http-factory": "^1.0",
-                "psr/http-message": "^1.1 || ^2.0",
-                "symfony/dependency-injection": "^8.0"
-            },
-            "require-dev": {
-                "christianjbrown/code-quality-scripts": "^1.0",
-                "phpstan/phpstan": "^2.0",
-                "phpunit/phpunit": "^13.0"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "ChristianBrown\\ApiClient\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Christian Brown"
-                }
-            ],
-            "description": "A thin, strongly-typed PHP 8.5+ client for JSON and XML APIs that wraps GuzzleHttp and normalizes its exceptions into a single, framework-agnostic hierarchy.",
-            "keywords": [
-                "Guzzle",
-                "api",
-                "client",
-                "http",
-                "json",
-                "xml"
-            ],
-            "support": {
-                "issues": "https://github.com/christianjbrown/api-client-php/issues",
-                "source": "https://github.com/christianjbrown/api-client-php/tree/v3.0.1"
-            },
-            "time": "2026-10-01T11:29:39+00:00",
-            "published-time": "2026-10-01T11:29:45+00:00"
-        },
-        {
             "name": "christianjbrown/christianbrown-database-orm",
             "version": "dev-main",
             "source": {
                 "type": "git",
                 "url": "https://github.com/christianjbrown/christianbrown-database-orm-php.git",
-                "reference": "99661738f9e010922eecf0fc391bfe1c76f38587"
+                "reference": "68fb1b14b1a44c7f567f478b7b60e69e46e90c7e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/christianjbrown/christianbrown-database-orm-php/zipball/99661738f9e010922eecf0fc391bfe1c76f38587",
-                "reference": "99661738f9e010922eecf0fc391bfe1c76f38587",
+                "url": "https://api.github.com/repos/christianjbrown/christianbrown-database-orm-php/zipball/68fb1b14b1a44c7f567f478b7b60e69e46e90c7e",
+                "reference": "68fb1b14b1a44c7f567f478b7b60e69e46e90c7e",
                 "shasum": ""
             },
             "require": {
@@ -204,7 +144,7 @@
             "support": {
                 "source": "https://github.com/christianjbrown/christianbrown-database-orm-php/tree/main"
             },
-            "time": "2026-10-10T22:04:04+00:00"
+            "time": "2026-12-04T11:12:28+00:00"
         },
         {
             "name": "christianjbrown/cloud-run-function-lib",
@@ -326,122 +266,6 @@
             },
             "time": "2026-10-01T11:29:39+00:00",
             "published-time": "2026-10-01T11:29:45+00:00"
-        },
-        {
-            "name": "christianjbrown/oauth2-client",
-            "version": "v2.1.2",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/christianjbrown/oauth2-client-php.git",
-                "reference": "ddfd44004c74c6e76470abd67bf2e9c88bbb2194"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/christianjbrown/oauth2-client-php/zipball/ddfd44004c74c6e76470abd67bf2e9c88bbb2194",
-                "reference": "ddfd44004c74c6e76470abd67bf2e9c88bbb2194",
-                "shasum": ""
-            },
-            "require": {
-                "christianjbrown/api-client": "^1.0 || ^2.0 || ^3.0",
-                "christianjbrown/key-value-store": "^1.0 || ^2.0 || ^3.0",
-                "php": "^8.5",
-                "psr/clock": "^1.0",
-                "psr/http-client": "^1.0",
-                "symfony/clock": "^7.3 || ^8.0"
-            },
-            "require-dev": {
-                "christianjbrown/code-quality-scripts": "^1.0",
-                "phpstan/phpstan": "^2.0",
-                "phpunit/phpunit": "^13.0"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "ChristianBrown\\OAuth2Client\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Christian Brown"
-                }
-            ],
-            "description": "A thin, strongly-typed PHP 8.5+ OAuth 2.0 client that manages access tokens (refresh-token and client-credentials grants), caching them behind a mockable key-value store.",
-            "keywords": [
-                "access-token",
-                "client-credentials",
-                "oauth",
-                "oauth2",
-                "php",
-                "refresh-token"
-            ],
-            "support": {
-                "issues": "https://github.com/christianjbrown/oauth2-client-php/issues",
-                "source": "https://github.com/christianjbrown/oauth2-client-php/tree/v2.1.2"
-            },
-            "time": "2026-11-08T18:03:29+00:00",
-            "published-time": "2026-11-08T18:05:55+00:00"
-        },
-        {
-            "name": "christianjbrown/smartthings-api-sdk",
-            "version": "v3.0.1",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/christianjbrown/smartthings-api-sdk-php.git",
-                "reference": "863c634bb4ca6754236a0fd93498f2944ecc0875"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/christianjbrown/smartthings-api-sdk-php/zipball/863c634bb4ca6754236a0fd93498f2944ecc0875",
-                "reference": "863c634bb4ca6754236a0fd93498f2944ecc0875",
-                "shasum": ""
-            },
-            "require": {
-                "christianjbrown/api-client": "^3.0",
-                "guzzlehttp/guzzle": "^7.15",
-                "php": "^8.5",
-                "psr/container": "^2.0",
-                "symfony/dependency-injection": "^8.0"
-            },
-            "require-dev": {
-                "brianium/paratest": "^7.25",
-                "christianjbrown/code-quality-scripts": "^1.0",
-                "phpstan/phpstan": "^2.0",
-                "phpstan/phpstan-phpunit": "^2.0",
-                "phpunit/phpunit": "^13.0"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "ChristianBrown\\SmartThings\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Christian Brown"
-                }
-            ],
-            "description": "A strongly-typed PHP 8.5+ client for the SmartThings API that returns typed model objects instead of raw arrays.",
-            "keywords": [
-                "api",
-                "client",
-                "home-automation",
-                "iot",
-                "smartthings"
-            ],
-            "support": {
-                "issues": "https://github.com/christianjbrown/smartthings-api-sdk-php/issues",
-                "source": "https://github.com/christianjbrown/smartthings-api-sdk-php/tree/v3.0.1"
-            },
-            "time": "2026-10-01T11:38:13+00:00",
-            "published-time": "2026-10-01T11:38:20+00:00"
         },
         {
             "name": "christianjbrown/user-friendly-exception",
@@ -3123,88 +2947,6 @@
             ],
             "time": "2026-11-04T07:07:11+00:00",
             "published-time": "2026-11-04T11:31:39+00:00"
-        },
-        {
-            "name": "symfony/dependency-injection",
-            "version": "v8.1.11",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/symfony/dependency-injection.git",
-                "reference": "d678f8d0527ed592593901da3ba2e2c17f7d51c1"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/symfony/dependency-injection/zipball/d678f8d0527ed592593901da3ba2e2c17f7d51c1",
-                "reference": "d678f8d0527ed592593901da3ba2e2c17f7d51c1",
-                "shasum": ""
-            },
-            "require": {
-                "php": ">=8.4.1",
-                "psr/container": "^1.1|^2.0",
-                "symfony/deprecation-contracts": "^2.5|^3",
-                "symfony/service-contracts": "^3.6",
-                "symfony/var-exporter": "^8.1"
-            },
-            "conflict": {
-                "ext-psr": "<1.1|>=2"
-            },
-            "provide": {
-                "psr/container-implementation": "1.1|2.0",
-                "symfony/service-implementation": "1.1|2.0|3.0"
-            },
-            "require-dev": {
-                "symfony/config": "^7.4|^8.0",
-                "symfony/expression-language": "^7.4|^8.0",
-                "symfony/yaml": "^7.4|^8.0"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "Symfony\\Component\\DependencyInjection\\": ""
-                },
-                "exclude-from-classmap": [
-                    "/Tests/"
-                ]
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Fabien Potencier",
-                    "email": "fabien@symfony.com"
-                },
-                {
-                    "name": "Symfony Community",
-                    "homepage": "https://symfony.com/contributors"
-                }
-            ],
-            "description": "Allows you to standardize and centralize the way objects are constructed in your application",
-            "homepage": "https://symfony.com",
-            "support": {
-                "source": "https://github.com/symfony/dependency-injection/tree/v8.1.11"
-            },
-            "funding": [
-                {
-                    "url": "https://symfony.com/sponsor",
-                    "type": "custom"
-                },
-                {
-                    "url": "https://github.com/fabpot",
-                    "type": "github"
-                },
-                {
-                    "url": "https://github.com/nicolas-grekas",
-                    "type": "github"
-                },
-                {
-                    "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
-                    "type": "tidelift"
-                }
-            ],
-            "time": "2026-11-01T19:30:44+00:00",
-            "published-time": "2026-11-04T11:32:05+00:00"
         },
         {
             "name": "symfony/deprecation-contracts",

@@ -39,12 +39,8 @@ final class ConfigTransformerTest extends TestCase
         $transformer = new ConfigTransformer($functionConfigTransformer);
         $actual = $transformer->transform($env);
 
-        self::assertSame('test-client-id', $actual->getClientId());
-        self::assertSame('test-client-secret', $actual->getClientSecret());
         self::assertSame('test-database-dsn', $actual->getDatabaseDsn());
         self::assertSame($functionConfig, $actual->getFunctionConfig());
-        self::assertSame('test-location-id', $actual->getLocationId());
-        self::assertSame('test-token-url', $actual->getTokenUrl());
     }
 
     /**
@@ -89,12 +85,7 @@ final class ConfigTransformerTest extends TestCase
      */
     public static function invalidKeyProvider(): iterable
     {
-
-        yield ConfigTransformerInterface::ENV_CLIENT_ID => [ConfigTransformerInterface::ENV_CLIENT_ID];
-        yield ConfigTransformerInterface::ENV_CLIENT_SECRET => [ConfigTransformerInterface::ENV_CLIENT_SECRET];
         yield ConfigTransformerInterface::ENV_DATABASE_DSN => [ConfigTransformerInterface::ENV_DATABASE_DSN];
-        yield ConfigTransformerInterface::ENV_LOCATION_ID => [ConfigTransformerInterface::ENV_LOCATION_ID];
-        yield ConfigTransformerInterface::ENV_TOKEN_URL => [ConfigTransformerInterface::ENV_TOKEN_URL];
     }
 
     /**
@@ -103,11 +94,7 @@ final class ConfigTransformerTest extends TestCase
     private static function validEnv(): array
     {
         return [
-            ConfigTransformerInterface::ENV_CLIENT_ID => 'test-client-id',
-            ConfigTransformerInterface::ENV_CLIENT_SECRET => 'test-client-secret',
             ConfigTransformerInterface::ENV_DATABASE_DSN => 'test-database-dsn',
-            ConfigTransformerInterface::ENV_LOCATION_ID => 'test-location-id',
-            ConfigTransformerInterface::ENV_TOKEN_URL => 'test-token-url',
         ];
     }
 }

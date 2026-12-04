@@ -1,6 +1,6 @@
 {
     "name": "christianjbrown/cloud-run-function-smartthings-climate",
-    "description": "A PHP 8.5+ Google Cloud Run function that reads SmartThings climate (temperature and humidity) readings from the SmartThings API and returns them as a JSON envelope.",
+    "description": "A PHP 8.5+ Google Cloud Run function that returns the latest SmartThings climate (temperature and humidity) readings, stored in MySQL, as a JSON envelope.",
     "type": "project",
     "license": "MIT",
     "keywords": [
@@ -19,16 +19,10 @@
     ],
     "require": {
         "php": "^8.5",
-        "christianjbrown/api-client": "^3.0",
         "christianjbrown/christianbrown-database-orm": "dev-main",
         "christianjbrown/cloud-run-function-lib": "^2.0",
-        "christianjbrown/key-value-store": "^3.0",
-        "christianjbrown/oauth2-client": "^2.1",
-        "christianjbrown/smartthings-api-sdk": "^3.0",
         "christianjbrown/user-friendly-exception": "^1.0",
-        "doctrine/dbal": "^4.4.3",
         "google/cloud-functions-framework": "^1.1",
-        "psr/http-client": "^1.0",
         "psr/clock": "^1.0",
         "symfony/clock": "^8.1"
     },

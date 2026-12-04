@@ -1,17 +1,17 @@
 openapi: 3.0.0
 info:
   title: 'SmartThings Climate Cloud Run function'
-  description: 'Reads the current temperature and relative humidity from the SmartThings devices in a fixed location and returns them as a single JSON envelope.'
+  description: 'Returns the latest temperature and relative humidity each SmartThings sensor has reported, as stored in the database, in a single JSON envelope.'
   version: 1.0.0
 paths:
   /:
     get:
       summary: 'Get the current climate readings for the configured location.'
-      description: "Returns the current temperature and relative humidity readings for the SmartThings devices in the function's configured location."
+      description: 'Returns the latest temperature and relative humidity reading of each SmartThings sensor.'
       operationId: getClimate
       responses:
         '200':
-          description: 'The current climate readings for the configured location.'
+          description: 'The latest climate readings.'
           headers:
             Access-Control-Allow-Methods:
               description: 'Allowed CORS methods.'
@@ -58,7 +58,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorEnvelope'
         '500':
-          description: 'An unhandled error occurred: the OAuth refresh-token flow failed (e.g. a revoked refresh token returning invalid_grant), the token store could not be reached, the upstream SmartThings API failed, or the response could not be encoded.'
+          description: 'An unhandled error occurred: the database could not be reached or queried, or the response could not be encoded.'
           content:
             application/json:
               schema:
